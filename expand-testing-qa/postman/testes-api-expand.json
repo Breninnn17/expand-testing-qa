@@ -1,0 +1,117 @@
+{
+  "info": {
+    "name": "Expand Testing - Diagn\u00f3stico HTTP",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://practice.expandtesting.com"
+    }
+  ],
+  "item": [
+    {
+      "name": "API - HTTP 200",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/status-codes/200"
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API - HTTP 301",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/status-codes/301"
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 301', () => pm.response.to.have.status(301));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API - HTTP 404",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/status-codes/404"
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 404', () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API - HTTP 500",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/status-codes/500"
+      },
+      "protocolProfileBehavior": {
+        "followRedirects": false
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 500', () => pm.response.to.have.status(500));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "API - Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health-check"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('Servi\u00e7o dispon\u00edvel', () => { const body = pm.response.json(); pm.expect(body.success).to.eql(true); pm.expect(body.status).to.eql('UP'); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
